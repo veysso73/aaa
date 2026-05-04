@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Postcolonial Submission TOO ALL INTERNET</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background: #f5f7fa;
+    margin: 0;
+    padding: 20px;
+}
+
+.container {
+    max-width: 900px;
+    margin: auto;
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+}
+
+.warning {
+    background: #fff3cd;
+    padding: 10px;
+    border-radius: 8px;
+    margin-bottom: 15px;
+    font-size: 14px;
+}
+
+.paper-list {
+    max-height: 400px;
+    overflow-y: auto;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 10px;
+}
+
+.paper {
+    padding: 8px;
+    border-bottom: 1px solid #eee;
+    display: flex;
+    align-items: center;
+}
+
+button {
+    margin-top: 15px;
+    padding: 12px;
+    width: 100%;
+    border: none;
+    background: #007bff;
+    color: white;
+    font-size: 16px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.loading, .success {
+    display: none;
+    text-align: center;
+    margin-top: 20px;
+}
+
+.spinner {
+    width: 40px;
+    height: 40px;
+    border: 5px solid #ddd;
+    border-top: 5px solid #007bff;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    margin: auto;
+}
+
+@keyframes spin {
+    100% { transform: rotate(360deg); }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>Postcolonial Article Submission all over the internet</h1>
+
+    <div class="warning">
+        ⚠️ This will make all articles to be seen with Turnitin website be carefull!
+    </div>
+
+    <div class="paper-list" id="paperList"></div>
+
+    <button onclick="approvePapers()">Approve & Submit</button>
+
+    <div class="loading" id="loading">
+        <div class="spinner"></div>
+        <p>Submitting articles on postcolonial theory...</p>
+    </div>
+
+    <div class="success" id="success">
+        ✅ Articles successfully submitted (demo).
+    </div>
+</div>
+
+<script>
+const paperList = document.getElementById("paperList");
+
+const topics = [
+"Creole Identity and Fragmentation",
+"Postcolonial Feminism",
+"Hybridity and Cultural Conflict",
+"Colonial Power Structures",
+"Race and Gender Politics",
+"Subaltern Voice and Silence",
+"Madness and Otherness",
+"Landscape and Ecocriticism",
+"Colonial Discourse Analysis",
+"Gendered Colonial Oppression"
+];
+
+for (let i = 1; i <= 110; i++) {
+    const topic = topics[Math.floor(Math.random() * topics.length)];
+
+    const div = document.createElement("div");
+    div.className = "paper";
+    div.innerHTML = `
+        <input type="checkbox" checked>
+        <span style="margin-left:10px;">
+        Article #${i}: ${topic} in Jean Rhys's <i>Wide Sargasso Sea</i>
+        </span>
+    `;
+    paperList.appendChild(div);
+}
+
+function approvePapers() {
+    document.getElementById("loading").style.display = "block";
+
+    setTimeout(() => {
+        document.getElementById("loading").style.display = "none";
+        document.getElementById("success").style.display = "block";
+    }, 2500);
+}
+</script>
+
+</body>
+</html>
